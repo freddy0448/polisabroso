@@ -248,6 +248,115 @@ namespace Polisabroso.Persistence.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.ComponentDish", b =>
+                {
+                    b.Property<Guid>("ComponentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("DishId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("ComponentId", "DishId");
+
+                    b.HasIndex("DishId");
+
+                    b.ToTable("ComponentDishes", (string)null);
+                });
+
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.Dish", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Unit")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<decimal?>("UnitPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Dishes", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Dishes_UnitAndPrice", "([Unit] IS NULL AND [UnitPrice] IS NULL) OR ([Unit] IS NOT NULL AND [UnitPrice] IS NOT NULL)");
+
+                            t.HasCheckConstraint("CK_Dishes_UnitPrice", "[UnitPrice] > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.FoodService", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("FoodServices", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_FoodServices_Price", "[Price] > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.FoodServiceComponent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("FoodServiceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("MaxSelections")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MinSelections")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FoodServiceId");
+
+                    b.ToTable("FoodServiceComponents", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_FoodServiceComponents_Selections", "[MinSelections] >= 0 AND [MaxSelections] >= 1 AND [MinSelections] <= [MaxSelections]");
+                        });
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
                 {
                     b.HasOne("Polisabroso.Modules.Auth.Domain.AppRole", null)
@@ -348,6 +457,42 @@ namespace Polisabroso.Persistence.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.ComponentDish", b =>
+                {
+                    b.HasOne("Polisabroso.Modules.Menu.Domain.FoodServiceComponent", null)
+                        .WithMany("Dishes")
+                        .HasForeignKey("ComponentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Polisabroso.Modules.Menu.Domain.Dish", "Dish")
+                        .WithMany()
+                        .HasForeignKey("DishId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Dish");
+                });
+
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.FoodServiceComponent", b =>
+                {
+                    b.HasOne("Polisabroso.Modules.Menu.Domain.FoodService", null)
+                        .WithMany("Components")
+                        .HasForeignKey("FoodServiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.FoodService", b =>
+                {
+                    b.Navigation("Components");
+                });
+
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.FoodServiceComponent", b =>
+                {
+                    b.Navigation("Dishes");
                 });
 #pragma warning restore 612, 618
         }
