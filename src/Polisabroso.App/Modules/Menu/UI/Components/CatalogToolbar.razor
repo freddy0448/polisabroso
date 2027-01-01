@@ -7,7 +7,7 @@
             <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4 4"/>
         </svg>
         <input id="catalog-search" class="input toolbar__input" type="search" placeholder="@SearchLabel"
-               value="@Search" @oninput="args => SearchChanged.InvokeAsync(args.Value?.ToString() ?? string.Empty)"/>
+               @bind:get="Search" @bind:set="value => SearchChanged.InvokeAsync(value)" @bind:event="oninput"/>
     </div>
     <label class="toolbar__toggle">
         <input type="checkbox" checked="@ShowInactive"

@@ -7,21 +7,23 @@
         <div class="field component__name">
             <label for="@Id("name")">Componente</label>
             <input id="@Id("name")" class="input" autocomplete="off" maxlength="@MenuRules.MaxNameLength"
-                   value="@Component.Name" @oninput="args => ChangeAsync(() => Component.Name = args.Value?.ToString())"
+                   @bind="Component.Name" @bind:event="oninput" @bind:after="() => OnChanged.InvokeAsync()"
                    aria-invalid="@Invalid(nameof(SaveFoodServiceComponentRequest.Name))"
                    aria-describedby="@Id("errors")"/>
         </div>
         <div class="field component__number">
             <label for="@Id("min")">Mínimo</label>
-            <input id="@Id("min")" class="input" type="number" min="0" step="1" value="@Component.MinSelections"
-                   @oninput="args => ChangeAsync(() => Component.MinSelections = ToNumber(args))"
+            <input id="@Id("min")" class="input" type="number" min="0" step="1"
+                   @bind:get="@Component.MinSelections?.ToString()" @bind:event="oninput"
+                   @bind:set="(string? value) => ChangeAsync(() => Component.MinSelections = ToNumber(value))"
                    aria-invalid="@Invalid(nameof(SaveFoodServiceComponentRequest.MinSelections))"
                    aria-describedby="@Id("errors")"/>
         </div>
         <div class="field component__number">
             <label for="@Id("max")">Máximo</label>
-            <input id="@Id("max")" class="input" type="number" min="1" step="1" value="@Component.MaxSelections"
-                   @oninput="args => ChangeAsync(() => Component.MaxSelections = ToNumber(args))"
+            <input id="@Id("max")" class="input" type="number" min="1" step="1"
+                   @bind:get="@Component.MaxSelections?.ToString()" @bind:event="oninput"
+                   @bind:set="(string? value) => ChangeAsync(() => Component.MaxSelections = ToNumber(value))"
                    aria-invalid="@Invalid(nameof(SaveFoodServiceComponentRequest.MaxSelections))"
                    aria-describedby="@Id("errors")"/>
         </div>

@@ -63,8 +63,8 @@ public partial class FoodServiceComponentFields : ComponentBase
         }
     });
 
-    private static int? ToNumber(ChangeEventArgs args) =>
-        int.TryParse(args.Value?.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var number)
+    private static int? ToNumber(string? value) =>
+        int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var number)
             ? number
             : null;
 }
