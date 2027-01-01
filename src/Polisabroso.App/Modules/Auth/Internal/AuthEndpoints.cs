@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -13,7 +14,20 @@ internal static class AuthEndpoints
     {
         // Form binding requires antiforgery validation before the handler runs.
         endpoints.MapPost("/auth/sign-in", SignInAsync).AllowAnonymous();
+        endpoints.MapPost("/auth/sign-out", SignOutAsync).AllowAnonymous();
         return endpoints;
+    }
+
+    internal static async Task<IResult> SignOutAsync(HttpContext context, IAntiforgery antiforgery)
+    {
+        // Without form binding the antiforgery token has to be validated here.
+        if (!await antiforgery.IsRequestValidAsync(context))
+        {
+            return Results.BadRequest();
+        }
+
+        await context.SignOutAsync(AuthConstants.ApplicationScheme);
+        return Results.LocalRedirect("~/login");
     }
 
     internal static async Task<IResult> SignInAsync(

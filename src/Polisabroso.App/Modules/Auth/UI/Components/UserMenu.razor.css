@@ -1,0 +1,93 @@
+.user-menu__trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.user-menu__trigger:hover {
+    background: var(--color-background);
+}
+
+.user-menu__avatar {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.user-menu__chevron,
+.user-menu__icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* A popover sits in the top layer, so it is placed against the viewport, under the header. */
+.user-menu__panel {
+    position: fixed;
+    inset: 52px 32px auto auto;
+    margin: 0;
+    min-width: 180px;
+    padding: 4px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.user-menu__panel form {
+    margin: 0;
+}
+
+.user-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.user-menu__item:hover {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+.user-menu__trigger:focus-visible,
+.user-menu__item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    .user-menu__panel {
+        right: 16px;
+        /* On phones the sidebar stacks above the header. */
+        top: 178px;
+    }
+}

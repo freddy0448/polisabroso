@@ -1,0 +1,121 @@
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home__title {
+    margin: 0 0 32px;
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 500;
+}
+
+.home__grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.modules {
+    flex: 3 1 400px;
+    min-width: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.modules__heading {
+    padding: 16px 20px 12px;
+}
+
+.modules__heading h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.modules__heading p,
+.modules__description {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.modules li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 60px;
+    padding: 0 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.modules__name {
+    font-weight: 500;
+}
+
+.ticket {
+    flex: 2 1 300px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    font-variant-numeric: tabular-nums;
+}
+
+.ticket__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.ticket__heading h2 {
+    font-size: 28px;
+    line-height: 32px;
+    font-weight: 500;
+}
+
+.ticket__heading span {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.ticket__person,
+.ticket__note {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 2px dashed var(--color-border);
+}
+
+.ticket__person h3 {
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ticket li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 28px;
+}
+
+.ticket__qty {
+    width: 16px;
+    text-align: right;
+}
+
+.ticket__note {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}

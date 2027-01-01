@@ -1,0 +1,21 @@
+@using Microsoft.AspNetCore.Components.Forms
+
+<button class="user-menu__trigger" type="button" popovertarget="user-menu">
+    <span class="user-menu__avatar" aria-hidden="true">@Initial</span>
+    <span>@Username</span>
+    <svg class="user-menu__chevron" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"/>
+    </svg>
+</button>
+
+<div class="user-menu__panel" id="user-menu" popover>
+    <form method="post" action="auth/sign-out" data-enhance="false">
+        <AntiforgeryToken/>
+        <button class="user-menu__item" type="submit">
+            <svg class="user-menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9"/>
+            </svg>
+            <span>Cerrar sesión</span>
+        </button>
+    </form>
+</div>

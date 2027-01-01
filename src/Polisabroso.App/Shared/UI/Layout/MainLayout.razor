@@ -1,20 +1,26 @@
-﻿@using Polisabroso.Shared.UI.Components
+@using Microsoft.AspNetCore.Components.Authorization
+@using Polisabroso.Modules.Auth.UI.Components
+@using Polisabroso.Shared.UI.Components
 @inherits LayoutComponentBase
 
-<div class="page">
-    <div class="sidebar">
+<div class="shell">
+    <div class="shell__sidebar">
         <NavMenu/>
     </div>
 
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
+    <div class="shell__body">
+        <header class="shell__header">
+            <AuthorizeView>
+                <Authorized>
+                    <UserMenu Username="@context.User.Identity?.Name"/>
+                </Authorized>
+            </AuthorizeView>
+        </header>
 
-        <article class="content px-4">
+        <main class="shell__content">
             @Body
-        </article>
-    </main>
+        </main>
+    </div>
 </div>
 
 <ErrorUi/>

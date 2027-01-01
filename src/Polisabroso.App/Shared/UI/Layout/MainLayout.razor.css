@@ -1,77 +1,55 @@
-.page {
-    position: relative;
+.shell {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    min-height: 100vh;
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.shell__sidebar {
+    flex: 1 0 248px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+}
+
+.shell__body {
+    flex: 999 1 560px;
+    min-width: 0;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-main {
-    flex: 1;
-}
-
-.sidebar {
-    background-image: linear-gradient(180deg, var(--color-primary-hover) 0%, var(--color-primary-active) 70%);
-}
-
-.top-row {
-    background-color: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
-    justify-content: flex-end;
-    height: 3.5rem;
+.shell__header {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    height: 56px;
+    padding: 0 32px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
 }
 
-.top-row ::deep a, .top-row ::deep .btn-link {
-    white-space: nowrap;
-    margin-left: 1.5rem;
-    text-decoration: none;
+.shell__content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1120px;
+    padding: 32px;
 }
 
-.top-row ::deep a:hover, .top-row ::deep .btn-link:hover {
-    text-decoration: underline;
-}
-
-.top-row ::deep a:first-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-@media (max-width: 640.98px) {
-    .top-row {
-        justify-content: space-between;
+@media (max-width: 640px) {
+    .shell__body {
+        min-height: 0;
     }
 
-    .top-row ::deep a, .top-row ::deep .btn-link {
-        margin-left: 0;
-    }
-}
-
-@media (min-width: 641px) {
-    .page {
-        flex-direction: row;
-    }
-
-    .sidebar {
-        width: 250px;
-        height: 100vh;
-        position: sticky;
-        top: 0;
-    }
-
-    .top-row {
-        position: sticky;
-        top: 0;
-        z-index: 1;
-    }
-
-    .top-row.auth ::deep a:first-child {
-        flex: 1;
-        text-align: right;
-        width: 0;
-    }
-
-    .top-row, article {
-        padding-left: 2rem !important;
-        padding-right: 1.5rem !important;
+    .shell__header,
+    .shell__content {
+        padding-inline: 16px;
     }
 }

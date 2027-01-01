@@ -1,17 +1,48 @@
 ﻿@page "/"
 @using Microsoft.AspNetCore.Components.Web
-@using Microsoft.AspNetCore.Components.Authorization
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Inicio · Polisabroso</PageTitle>
 
-<h1>Hello, world!</h1>
+<h1 class="home__title">Inicio</h1>
 
-<AuthorizeView>
-    <Authorized>
-        <p>Bienvenido, @context.User.Identity?.Name</p>
-    </Authorized>
-</AuthorizeView>
+<div class="home__grid">
+    <section class="modules" aria-labelledby="modules-title">
+        <div class="modules__heading">
+            <h2 id="modules-title">Lo que vas a manejar aquí</h2>
+            <p>Módulos en camino</p>
+        </div>
+        <ul>
+            @foreach (var module in Modules)
+            {
+                <li>
+                    <span class="modules__name">@module.Name</span>
+                    <span class="modules__description">@module.Description</span>
+                </li>
+            }
+        </ul>
+    </section>
 
-Welcome to your new app.
-
-<button class=""></button>
+    <aside class="ticket" aria-labelledby="ticket-title">
+        <div class="ticket__heading">
+            <h2 id="ticket-title">Mesa 4</h2>
+            <span>Comanda de ejemplo</span>
+        </div>
+        <div class="ticket__person">
+            <h3>Ana</h3>
+            <ul>
+                <li><span class="ticket__qty">1</span><span>Arroz, ración</span></li>
+                <li><span class="ticket__qty">1</span><span>Habichuelas, ración</span></li>
+                <li><span class="ticket__qty">1</span><span>Carne, libra</span></li>
+                <li><span class="ticket__qty">1</span><span>Refresco</span></li>
+            </ul>
+        </div>
+        <div class="ticket__person">
+            <h3>Luis</h3>
+            <ul>
+                <li><span class="ticket__qty">2</span><span>Arroz, ración</span></li>
+                <li><span class="ticket__qty">1</span><span>Cerveza</span></li>
+            </ul>
+        </div>
+        <p class="ticket__note">Así se verá una orden separada por persona</p>
+    </aside>
+</div>
