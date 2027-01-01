@@ -18,11 +18,10 @@
         </button>
     </div>
 
-    <p class="visually-hidden" role="status">@_status</p>
-
     <div class="dishes">
         <div class="dishes__list">
             <CatalogToolbar SearchLabel="Buscar plato" @bind-Search="_search" @bind-ShowInactive="_showInactive"/>
+            <Notice Message="@_notice" OnUndo="UndoCallback"/>
 
             @if (_loadFailed)
             {
@@ -43,7 +42,7 @@
                         <thead>
                         <tr>
                             <th scope="col">Plato</th>
-                            <th scope="col">Venta suelta</th>
+                            <th scope="col" class="dishes__unit">Venta suelta</th>
                             <th scope="col" class="data-table__number">Precio</th>
                             <th scope="col" class="data-table__action"><span class="visually-hidden">Editar</span></th>
                         </tr>
@@ -59,12 +58,17 @@
                                         <span class="tag">Inactivo</span>
                                     }
                                 </th>
-                                <td class="@(dish.Unit is null ? "muted" : null)">@UnitLabel(dish.Unit)</td>
-                                <td class="data-table__number @(dish.Unit is null ? "muted" : null)">
-                                    @(dish.UnitPrice is { } price ? Money.Format(price) : "Sin precio")
+                                <td class="dishes__unit @(dish.Unit is null ? "muted" : null)">@UnitLabel(dish.Unit)</td>
+                                <td class="data-table__number">
+                                    @if (dish.UnitPrice is { } price)
+                                    {
+                                        @Money.Format(price)
+                                    }
+                                    <span class="dishes__unit-note">@UnitLabel(dish.Unit)</span>
                                 </td>
                                 <td class="data-table__action">
                                     <button class="button button--icon" type="button" aria-label="Editar @dish.Name"
+                                            @ref="_editButtons[dish.Id]"
                                             @onclick="() => OpenForm(dish)">
                                         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>
@@ -82,7 +86,8 @@
         @if (_isFormOpen)
         {
             <div class="dishes__form">
-                <DishForm @key="_formKey" Dish="_editedDish" OnSaved="HandleSavedAsync" OnClose="CloseFormAsync"/>
+                <DishForm @key="_formKey" Dish="_editedDish" OnSaved="HandleSavedAsync"
+                          OnActiveChanged="HandleActiveChangedAsync" OnClose="CloseForm"/>
             </div>
         }
     </div>

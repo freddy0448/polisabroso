@@ -31,6 +31,11 @@ public partial class DishForm : ComponentBase
     /// </summary>
     [Parameter] public EventCallback<string> OnSaved { get; set; }
 
+    /// <summary>
+    /// Receives the dish with its new state after it is activated or deactivated.
+    /// </summary>
+    [Parameter] public EventCallback<DishView> OnActiveChanged { get; set; }
+
     [Parameter] public EventCallback OnClose { get; set; }
 
     private string? NameError => _errors[nameof(SaveDishRequest.Name)];
@@ -66,26 +71,29 @@ public partial class DishForm : ComponentBase
     {
         var (request, errors) = _input.ToRequest();
         _errors = errors;
-        if (!_errors.Any)
-        {
-            await RunAsync(async () => Dish is null
+        if (!_errors.Any && await TryAsync(async () => Dish is null
                 ? (await Catalog.CreateAsync(request)).ToResult()
-                : await Catalog.UpdateAsync(Dish.Id, request), $"Se guardó {request.Name.Trim()}");
+                : await Catalog.UpdateAsync(Dish.Id, request)))
+        {
+            await OnSaved.InvokeAsync($"Se guardó {request.Name.Trim()}");
         }
     }
 
-    private Task ToggleActiveAsync()
+    private async Task ToggleActiveAsync()
     {
         _errors = new FieldErrors();
-        return RunAsync(() => Catalog.SetActiveAsync(Dish!.Id, !Dish.IsActive),
-            $"{Dish!.Name} quedó {(Dish.IsActive ? "inactivo" : "activo")}");
+        var changed = Dish! with { IsActive = !Dish.IsActive };
+        if (await TryAsync(() => Catalog.SetActiveAsync(changed.Id, changed.IsActive)))
+        {
+            await OnActiveChanged.InvokeAsync(changed);
+        }
     }
 
-    private async Task RunAsync(Func<Task<Result>> operation, string savedMessage)
+    private async Task<bool> TryAsync(Func<Task<Result>> operation)
     {
         if (_isSaving)
         {
-            return;
+            return false;
         }
 
         _isSaving = true;
@@ -103,9 +111,6 @@ public partial class DishForm : ComponentBase
             _isSaving = false;
         }
 
-        if (!_errors.Any)
-        {
-            await OnSaved.InvokeAsync(savedMessage);
-        }
+        return !_errors.Any;
     }
 }

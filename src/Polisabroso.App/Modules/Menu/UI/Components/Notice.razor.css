@@ -1,0 +1,40 @@
+/* While empty it leaves the layout, so it adds no gap, but screen readers keep watching it. */
+.notice-region:not(:has(.notice)) {
+    position: absolute;
+}
+
+.notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 4px 0 16px;
+    border-radius: 8px;
+    background: var(--color-primary-soft);
+}
+
+.notice__undo {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-primary);
+    font: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.notice__undo:hover {
+    color: var(--color-primary-hover);
+}
+
+.notice__undo:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}

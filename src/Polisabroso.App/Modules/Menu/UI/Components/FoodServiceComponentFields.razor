@@ -62,11 +62,11 @@
             </span>
         }
         <button class="button component__add" type="button" aria-expanded="@(_isPickerOpen ? "true" : "false")"
-                aria-controls="@Id("picker")" @onclick="() => _isPickerOpen = !_isPickerOpen">
+                aria-controls="@Id("picker")" aria-label="@PickerLabel" @onclick="() => _isPickerOpen = !_isPickerOpen">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="@(_isPickerOpen ? "M5 12.5 10 17l9-10" : "M12 5v14M5 12h14")"/>
             </svg>
-            @(_isPickerOpen ? "Listo" : "Agregar plato")
+            @PickerText
         </button>
     </div>
 

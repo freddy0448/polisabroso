@@ -32,6 +32,13 @@ public partial class FoodServiceComponentFields : ComponentBase
     [Parameter] public EventCallback<int> OnMove { get; set; }
     [Parameter] public EventCallback OnRemove { get; set; }
 
+    private string PickerText => _isPickerOpen ? "Listo" : "Agregar plato";
+
+    // Every component has this button, so its accessible name says which one it belongs to.
+    private string PickerLabel => string.IsNullOrWhiteSpace(Component.Name)
+        ? PickerText
+        : $"{PickerText}, {Component.Name}";
+
     private IEnumerable<string> Messages => Fields.Select(ErrorFor).OfType<string>();
 
     protected override void OnInitialized() => _isPickerOpen = Component.Dishes.Count == 0;

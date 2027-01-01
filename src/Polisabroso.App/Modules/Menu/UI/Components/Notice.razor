@@ -1,0 +1,15 @@
+@using Microsoft.AspNetCore.Components.Web
+
+@* The status region stays on the page while empty so screen readers announce what appears in it. *@
+<div class="notice-region" role="status">
+    @if (Message is not null)
+    {
+        <p class="notice">
+            <span>@Message</span>
+            @if (OnUndo.HasDelegate)
+            {
+                <button class="notice__undo" type="button" @onclick="OnUndo">Deshacer</button>
+            }
+        </p>
+    }
+</div>

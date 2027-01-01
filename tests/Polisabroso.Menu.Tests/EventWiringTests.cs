@@ -22,6 +22,11 @@ public class EventWiringTests
         await AssertWiredAsync<DishForm>([]);
         await AssertWiredAsync<CatalogToolbar>([]);
         await AssertWiredAsync<PriceField>([]);
+        await AssertWiredAsync<Notice>(new Dictionary<string, object?>
+        {
+            [nameof(Notice.Message)] = "Tostones quedó inactivo",
+            [nameof(Notice.OnUndo)] = EventCallback.Factory.Create(this, () => { })
+        });
         await AssertWiredAsync<FoodServiceComponentFields>(new Dictionary<string, object?>
         {
             [nameof(FoodServiceComponentFields.Component)] = new FoodServiceComponentInput

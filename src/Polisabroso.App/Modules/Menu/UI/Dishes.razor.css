@@ -17,3 +17,20 @@
     flex: 1 1 300px;
     min-width: 0;
 }
+
+.dishes__unit-note {
+    display: none;
+}
+
+/* On phones the unit moves under the price, so the edit button never leaves the screen. */
+@media (max-width: 480px) {
+    .dishes__unit {
+        display: none;
+    }
+
+    .dishes__unit-note {
+        display: block;
+        color: var(--color-text-muted);
+        font-size: 13px;
+    }
+}

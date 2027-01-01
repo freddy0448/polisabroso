@@ -1,6 +1,8 @@
 using FluentResults;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Routing;
+using Microsoft.JSInterop;
 using Polisabroso.Modules.Menu.Api;
 
 namespace Polisabroso.Modules.Menu.UI;
@@ -15,12 +17,18 @@ public partial class FoodServiceEditor : ComponentBase
     private FoodServiceInput? _input;
     private string? _savedName;
     private string? _loadMessage;
+    private (FoodServiceComponentInput Component, int Index)? _removed;
+    private ElementReference _addButton;
+    private ElementReference _alertElement;
+    private bool _focusAlert;
+    private bool _hasChanges;
     private bool _isActive = true;
     private bool _isSaving;
 
     [Inject] private IDishCatalog DishCatalog { get; set; } = default!;
     [Inject] private IFoodServiceCatalog Catalog { get; set; } = default!;
     [Inject] private NavigationManager Navigation { get; set; } = default!;
+    [Inject] private IJSRuntime Js { get; set; } = default!;
     [Inject] private ILogger<FoodServiceEditor> Logger { get; set; } = default!;
 
     /// <summary>
@@ -29,6 +37,12 @@ public partial class FoodServiceEditor : ComponentBase
     [Parameter] public Guid? Id { get; set; }
 
     private string Title => Id is null ? "Nuevo servicio" : _savedName ?? "Servicio";
+
+    private string? RemovedMessage => _removed is not { } removed
+        ? null
+        : string.IsNullOrWhiteSpace(removed.Component.Name)
+            ? "Se eliminó un componente"
+            : $"Se eliminó {removed.Component.Name}";
 
     private string? NameError => _errors[nameof(SaveFoodServiceRequest.Name)];
 
@@ -53,7 +67,7 @@ public partial class FoodServiceEditor : ComponentBase
             _input = service is null ? new FoodServiceInput() : FoodServiceInput.From(service);
             if (service is null)
             {
-                AddComponent();
+                _input.Components.Add(new FoodServiceComponentInput());
             }
         }
         catch (Exception exception)
@@ -63,30 +77,65 @@ public partial class FoodServiceEditor : ComponentBase
         }
     }
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusAlert)
+        {
+            _focusAlert = false;
+            await _alertElement.FocusAsync();
+        }
+    }
+
+    private async Task ConfirmLeavingAsync(LocationChangingContext context)
+    {
+        if (_hasChanges &&
+            !await Js.InvokeAsync<bool>("confirm", "Hay cambios sin guardar. ¿Quieres salir y perderlos?"))
+        {
+            context.PreventNavigation();
+        }
+    }
+
     private void AddComponent()
     {
         _input!.Components.Add(new FoodServiceComponentInput());
         // A new, empty component should not start covered in messages.
         _errors = new FieldErrors();
+        _removed = null;
+        _hasChanges = true;
     }
 
     private void Move(FoodServiceComponentInput component, int offset)
     {
         _input!.Move(component, offset);
-        Revalidate();
+        HandleChanged();
     }
 
-    private void Remove(FoodServiceComponentInput component)
+    private async Task RemoveAsync(FoodServiceComponentInput component)
     {
-        _input!.Components.Remove(component);
-        Revalidate();
+        var index = _input!.Components.IndexOf(component);
+        _input.Components.RemoveAt(index);
+        HandleChanged();
+        _removed = (component, index);
+        // The pressed button is gone. Keep keyboard users next to the undo option without moving the page.
+        await _addButton.FocusAsync(preventScroll: true);
+    }
+
+    private void UndoRemove()
+    {
+        if (_removed is { } removed)
+        {
+            _input!.Components.Insert(Math.Min(removed.Index, _input.Components.Count), removed.Component);
+            _removed = null;
+            HandleChanged();
+        }
     }
 
     /// <summary>
     /// After a rejected save, messages disappear as soon as their cause is corrected and follow components that move.
     /// </summary>
-    private void Revalidate()
+    private void HandleChanged()
     {
+        _hasChanges = true;
         if (_errors.Any)
         {
             _errors = _input!.ToRequest().Errors;
@@ -101,8 +150,12 @@ public partial class FoodServiceEditor : ComponentBase
                 ? await Catalog.UpdateAsync(id, request)
                 : (await Catalog.CreateAsync(request)).ToResult()))
         {
+            _hasChanges = false;
             Navigation.NavigateTo(ListUrl);
+            return;
         }
+
+        _focusAlert = _errors.Any;
     }
 
     private async Task ToggleActiveAsync()
