@@ -1,0 +1,89 @@
+@page "/menu/dishes"
+@using Microsoft.AspNetCore.Components.Web
+@using Polisabroso.Modules.Menu.Api
+@using Polisabroso.Modules.Menu.UI.Components
+@using Polisabroso.Shared.UI
+
+<PageTitle>Platos · Polisabroso</PageTitle>
+
+<div class="page">
+    <div class="page__header">
+        <div>
+            <h1>Platos</h1>
+            <p>Lo que cocinas, y cómo se cobra cuando se vende suelto</p>
+        </div>
+        <button class="button button--primary" type="button" @onclick="() => OpenForm(null)" @ref="_newButton">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Nuevo plato
+        </button>
+    </div>
+
+    <p class="visually-hidden" role="status">@_status</p>
+
+    <div class="dishes">
+        <div class="dishes__list">
+            <CatalogToolbar SearchLabel="Buscar plato" @bind-Search="_search" @bind-ShowInactive="_showInactive"/>
+
+            @if (_loadFailed)
+            {
+                <p class="alert" role="alert">No se pudieron cargar los platos. Recarga la página.</p>
+            }
+            else if (_dishes is null)
+            {
+                <p class="empty">Cargando platos…</p>
+            }
+            else if (!VisibleDishes.Any())
+            {
+                <p class="empty">@(_dishes.Count == 0 ? "Aún no hay platos. Crea el primero" : "Ningún plato coincide")</p>
+            }
+            else
+            {
+                <div class="table-box">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Plato</th>
+                            <th scope="col">Venta suelta</th>
+                            <th scope="col" class="data-table__number">Precio</th>
+                            <th scope="col" class="data-table__action"><span class="visually-hidden">Editar</span></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var dish in VisibleDishes)
+                        {
+                            <tr @key="dish.Id">
+                                <th scope="row">
+                                    @dish.Name
+                                    @if (!dish.IsActive)
+                                    {
+                                        <span class="tag">Inactivo</span>
+                                    }
+                                </th>
+                                <td class="@(dish.Unit is null ? "muted" : null)">@UnitLabel(dish.Unit)</td>
+                                <td class="data-table__number @(dish.Unit is null ? "muted" : null)">
+                                    @(dish.UnitPrice is { } price ? Money.Format(price) : "Sin precio")
+                                </td>
+                                <td class="data-table__action">
+                                    <button class="button button--icon" type="button" aria-label="Editar @dish.Name"
+                                            @onclick="() => OpenForm(dish)">
+                                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        @if (_isFormOpen)
+        {
+            <div class="dishes__form">
+                <DishForm @key="_formKey" Dish="_editedDish" OnSaved="HandleSavedAsync" OnClose="CloseFormAsync"/>
+            </div>
+        }
+    </div>
+</div>

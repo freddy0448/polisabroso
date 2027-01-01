@@ -1,0 +1,31 @@
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.toolbar__search {
+    position: relative;
+    flex: 1 1 200px;
+    max-width: 320px;
+}
+
+.toolbar__icon {
+    position: absolute;
+    top: 11px;
+    left: 12px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+.toolbar__input {
+    padding-left: 40px;
+}
+
+.toolbar__toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+}

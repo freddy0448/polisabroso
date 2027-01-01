@@ -1,0 +1,16 @@
+.price-field__control {
+    position: relative;
+}
+
+.price-field__currency {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+.price-field__input {
+    padding-left: 48px;
+    font-variant-numeric: tabular-nums;
+}

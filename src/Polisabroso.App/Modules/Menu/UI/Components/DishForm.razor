@@ -1,0 +1,62 @@
+@using Microsoft.AspNetCore.Components.Web
+@using Polisabroso.Modules.Menu.Api
+@using Polisabroso.Modules.Menu.Domain
+@using Polisabroso.Shared.UI.Components
+
+<form class="dish-form" @onsubmit="SaveAsync" aria-labelledby="dish-form-title" novalidate>
+    <div class="dish-form__heading">
+        <h2 id="dish-form-title">@(Dish is null ? "Nuevo plato" : "Editar plato")</h2>
+        <button class="button button--icon" type="button" aria-label="Cerrar" @onclick="OnClose">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+    </div>
+
+    <div class="field">
+        <label for="dish-name">Nombre</label>
+        <input id="dish-name" class="input" autocomplete="off" maxlength="@MenuRules.MaxNameLength"
+               @bind="_input.Name" @bind:event="oninput" @bind:after="Revalidate" @ref="_nameElement"
+               aria-invalid="@(NameError is null ? "false" : "true")" aria-describedby="dish-name-error"/>
+        <span id="dish-name-error" class="field__error">@NameError</span>
+    </div>
+
+    <fieldset class="dish-form__units">
+        <legend>¿Cómo se vende suelto?</legend>
+        @foreach (var option in UnitOptions)
+        {
+            <label class="unit @(option.Unit == _input.Unit ? "unit--selected" : null)">
+                <input type="radio" name="dish-unit" checked="@(option.Unit == _input.Unit)"
+                       @onchange="() => SelectUnit(option.Unit)"/>
+                <span class="unit__text">
+                    <span class="unit__label">@option.Label</span>
+                    <span class="unit__hint">@option.Hint</span>
+                </span>
+            </label>
+        }
+    </fieldset>
+
+    @if (_input.Unit is not null)
+    {
+        <PriceField Id="dish-price" Label="@(_input.Unit == SaleUnit.Pound ? "Precio por libra" : "Precio por ración")"
+                    Hint="Sin ITBIS. Se suma al cobrar" Error="@_errors[nameof(SaveDishRequest.UnitPrice)]"
+                    @bind-Value="_input.Price" @bind-Value:after="Revalidate"/>
+    }
+
+    @if (_errors.Summary is not null)
+    {
+        <p class="alert" role="alert">@_errors.Summary</p>
+    }
+
+    <div class="dish-form__actions">
+        <button class="button button--primary" type="submit" disabled="@_isSaving">Guardar plato</button>
+        @if (Dish is null)
+        {
+            <button class="button" type="button" @onclick="OnClose">Cancelar</button>
+        }
+        else
+        {
+            <button class="button" type="button" disabled="@_isSaving" @onclick="ToggleActiveAsync">
+                @(Dish.IsActive ? "Desactivar" : "Activar")
+            </button>
+        }
+    </div>
+</form>

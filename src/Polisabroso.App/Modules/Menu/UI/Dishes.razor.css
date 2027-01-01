@@ -1,0 +1,19 @@
+.dishes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.dishes__list {
+    display: flex;
+    flex: 2 1 440px;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.dishes__form {
+    flex: 1 1 300px;
+    min-width: 0;
+}

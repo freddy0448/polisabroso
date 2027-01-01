@@ -1,0 +1,84 @@
+@page "/menu/services"
+@using Microsoft.AspNetCore.Components.Web
+@using Polisabroso.Modules.Menu.UI.Components
+@using Polisabroso.Shared.UI
+
+<PageTitle>Servicios · Polisabroso</PageTitle>
+
+<div class="page">
+    <div class="page__header">
+        <div>
+            <h1>Servicios</h1>
+            <p>Comidas de precio fijo que el cliente arma al pedir</p>
+        </div>
+        <a class="button button--primary" href="menu/services/new">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Nuevo servicio
+        </a>
+    </div>
+
+    <div class="services">
+        <CatalogToolbar SearchLabel="Buscar servicio" @bind-Search="_search" @bind-ShowInactive="_showInactive"/>
+
+        @if (_loadFailed)
+        {
+            <p class="alert" role="alert">No se pudieron cargar los servicios. Recarga la página.</p>
+        }
+        else if (_services is null)
+        {
+            <p class="empty">Cargando servicios…</p>
+        }
+        else if (!VisibleServices.Any())
+        {
+            <p class="empty">@(_services.Count == 0 ? "Aún no hay servicios. Crea el primero" : "Ningún servicio coincide")</p>
+        }
+        else
+        {
+            <div class="table-box">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th scope="col">Servicio</th>
+                        <th scope="col" class="data-table__number">Precio</th>
+                        <th scope="col" class="data-table__action"><span class="visually-hidden">Editar</span></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var service in VisibleServices)
+                    {
+                        <tr @key="service.Id">
+                            <th scope="row">
+                                <div class="service">
+                                    <span>
+                                        <a class="service__name" href="menu/services/@service.Id">@service.Name</a>
+                                        @if (!service.IsActive)
+                                        {
+                                            <span class="tag">Inactivo</span>
+                                        }
+                                    </span>
+                                    <span class="service__components">
+                                        @string.Join(", ", service.Components.Select(component => component.Name))
+                                    </span>
+                                    @foreach (var name in ComponentsWithoutDishes(service))
+                                    {
+                                        <span class="service__warning">@name no tiene platos activos</span>
+                                    }
+                                </div>
+                            </th>
+                            <td class="data-table__number">@Money.Format(service.Price)</td>
+                            <td class="data-table__action">
+                                <a class="button button--icon" href="menu/services/@service.Id"
+                                   aria-label="Editar @service.Name">
+                                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

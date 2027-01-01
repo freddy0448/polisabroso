@@ -1,0 +1,87 @@
+@using Microsoft.AspNetCore.Components.Web
+@using Polisabroso.Modules.Menu.Api
+@using Polisabroso.Modules.Menu.Domain
+
+<li class="component">
+    <div class="component__row">
+        <div class="field component__name">
+            <label for="@Id("name")">Componente</label>
+            <input id="@Id("name")" class="input" autocomplete="off" maxlength="@MenuRules.MaxNameLength"
+                   value="@Component.Name" @oninput="args => ChangeAsync(() => Component.Name = args.Value?.ToString())"
+                   aria-invalid="@Invalid(nameof(SaveFoodServiceComponentRequest.Name))"
+                   aria-describedby="@Id("errors")"/>
+        </div>
+        <div class="field component__number">
+            <label for="@Id("min")">Mínimo</label>
+            <input id="@Id("min")" class="input" type="number" min="0" step="1" value="@Component.MinSelections"
+                   @oninput="args => ChangeAsync(() => Component.MinSelections = ToNumber(args))"
+                   aria-invalid="@Invalid(nameof(SaveFoodServiceComponentRequest.MinSelections))"
+                   aria-describedby="@Id("errors")"/>
+        </div>
+        <div class="field component__number">
+            <label for="@Id("max")">Máximo</label>
+            <input id="@Id("max")" class="input" type="number" min="1" step="1" value="@Component.MaxSelections"
+                   @oninput="args => ChangeAsync(() => Component.MaxSelections = ToNumber(args))"
+                   aria-invalid="@Invalid(nameof(SaveFoodServiceComponentRequest.MaxSelections))"
+                   aria-describedby="@Id("errors")"/>
+        </div>
+        <div class="component__actions">
+            <button class="button button--icon" type="button" aria-label="Subir @Component.Name" disabled="@IsFirst"
+                    @onclick="() => OnMove.InvokeAsync(-1)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+            </button>
+            <button class="button button--icon" type="button" aria-label="Bajar @Component.Name" disabled="@IsLast"
+                    @onclick="() => OnMove.InvokeAsync(1)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button class="button button--icon" type="button" aria-label="Eliminar @Component.Name"
+                    @onclick="OnRemove">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="@Id("errors")" class="component__errors">
+        @foreach (var message in Messages)
+        {
+            <span class="field__error">@message</span>
+        }
+    </div>
+
+    <div class="component__dishes">
+        @foreach (var dish in Component.Dishes)
+        {
+            <span class="chip @(dish.IsActive ? null : "chip--inactive")" @key="dish.Id">
+                @dish.Name@(dish.IsActive ? null : " (inactivo)")
+                <button class="chip__remove" type="button" aria-label="Quitar @dish.Name"
+                        @onclick="() => ToggleAsync(dish)">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </span>
+        }
+        <button class="button component__add" type="button" aria-expanded="@(_isPickerOpen ? "true" : "false")"
+                aria-controls="@Id("picker")" @onclick="() => _isPickerOpen = !_isPickerOpen">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="@(_isPickerOpen ? "M5 12.5 10 17l9-10" : "M12 5v14M5 12h14")"/>
+            </svg>
+            @(_isPickerOpen ? "Listo" : "Agregar plato")
+        </button>
+    </div>
+
+    <div id="@Id("picker")" class="picker" role="group" aria-label="Platos para @Component.Name" hidden="@(!_isPickerOpen)">
+        @if (ActiveDishes.Count == 0)
+        {
+            <p class="picker__empty">No hay platos activos. <a href="menu/dishes">Crea uno en Platos</a></p>
+        }
+        @foreach (var dish in ActiveDishes)
+        {
+            <label class="picker__option" @key="dish.Id">
+                <input type="checkbox" checked="@Component.Dishes.Any(chosen => chosen.Id == dish.Id)"
+                       @onchange="() => ToggleAsync(dish)"/>
+                @dish.Name
+            </label>
+        }
+    </div>
+</li>

@@ -1,0 +1,104 @@
+@page "/menu/services/new"
+@page "/menu/services/{Id:guid}"
+@using Microsoft.AspNetCore.Components.Web
+@using Polisabroso.Modules.Menu.Api
+@using Polisabroso.Modules.Menu.Domain
+@using Polisabroso.Modules.Menu.UI.Components
+@using Polisabroso.Shared.UI.Components
+
+<PageTitle>@Title · Polisabroso</PageTitle>
+
+<div class="page">
+    <a class="back" href="menu/services">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        Servicios
+    </a>
+
+    @if (_input is null)
+    {
+        <h1 class="visually-hidden">@Title</h1>
+        <p class="empty" role="status">@(_loadMessage ?? "Cargando servicio…")</p>
+    }
+    else
+    {
+        <form class="page" @onsubmit="SaveAsync" novalidate>
+            <div class="page__header">
+                <div>
+                    <h1>@Title</h1>
+                    @if (Id is not null)
+                    {
+                        <p>@(_isActive ? "Los cambios no afectan las ventas ya hechas" : "Este servicio está inactivo")</p>
+                    }
+                </div>
+                <div class="editor__actions">
+                    @if (Id is not null)
+                    {
+                        <button class="button" type="button" disabled="@_isSaving" @onclick="ToggleActiveAsync">
+                            @(_isActive ? "Desactivar" : "Activar")
+                        </button>
+                    }
+                    <button class="button button--primary" type="submit" disabled="@_isSaving">
+                        @(Id is null ? "Guardar servicio" : "Guardar cambios")
+                    </button>
+                </div>
+            </div>
+
+            @if (_errors.Summary is not null)
+            {
+                <p class="alert" role="alert">@_errors.Summary</p>
+            }
+
+            <div class="editor">
+                <div class="editor__form">
+                    <section class="panel panel--basics" aria-label="Datos del servicio">
+                        <div class="field editor__name">
+                            <label for="service-name">Nombre</label>
+                            <input id="service-name" class="input" autocomplete="off"
+                                   maxlength="@MenuRules.MaxNameLength"
+                                   @bind="_input.Name" @bind:event="oninput" @bind:after="Revalidate"
+                                   aria-invalid="@(NameError is null ? "false" : "true")"
+                                   aria-describedby="service-name-error"/>
+                            <span id="service-name-error" class="field__error">@NameError</span>
+                        </div>
+                        <div class="editor__price">
+                            <PriceField Id="service-price" Label="Precio" Hint="Sin ITBIS"
+                                        Error="@_errors[nameof(SaveFoodServiceRequest.Price)]"
+                                        @bind-Value="_input.Price" @bind-Value:after="Revalidate"/>
+                        </div>
+                    </section>
+
+                    <section class="panel" aria-labelledby="components-title">
+                        <div class="panel__heading">
+                            <h2 id="components-title">Componentes</h2>
+                            <p>Con mínimo 0, el cliente puede dejarlo vacío</p>
+                            <span class="field__error">@_errors[nameof(SaveFoodServiceRequest.Components)]</span>
+                        </div>
+                        <ol class="components">
+                            @for (var index = 0; index < _input.Components.Count; index++)
+                            {
+                                var component = _input.Components[index];
+                                <FoodServiceComponentFields @key="component.Key" Component="component" Index="index"
+                                                            Errors="_errors" ActiveDishes="_activeDishes"
+                                                            IsFirst="@(index == 0)"
+                                                            IsLast="@(index == _input.Components.Count - 1)"
+                                                            OnChanged="Revalidate"
+                                                            OnMove="offset => Move(component, offset)"
+                                                            OnRemove="() => Remove(component)"/>
+                            }
+                        </ol>
+                        <div class="panel__footer">
+                            <button class="button" type="button" @onclick="AddComponent">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                                Agregar componente
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="editor__preview">
+                    <FoodServiceTicket Service="_input"/>
+                </div>
+            </div>
+        </form>
+    }
+</div>
