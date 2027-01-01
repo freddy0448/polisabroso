@@ -1,0 +1,12 @@
+@using Microsoft.AspNetCore.Components.Web
+
+<div class="field">
+    <label for="@Id">@Label</label>
+    <div class="price-field__control">
+        <span class="price-field__currency" aria-hidden="true">RD$</span>
+        <input id="@Id" class="input price-field__input" inputmode="decimal" autocomplete="off"
+               @bind:get="Value" @bind:set="value => ValueChanged.InvokeAsync(value)" @bind:event="oninput"
+               aria-invalid="@(Error is null ? "false" : "true")" aria-describedby="@($"{Id}-note")"/>
+    </div>
+    <span id="@($"{Id}-note")" class="@(Error is null ? "field__hint" : "field__error")">@(Error ?? Hint)</span>
+</div>

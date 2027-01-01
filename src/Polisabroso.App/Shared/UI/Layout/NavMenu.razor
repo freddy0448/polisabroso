@@ -1,34 +1,59 @@
 ﻿@using Microsoft.AspNetCore.Components.Routing
-<nav class="menu" aria-label="Principal">
-    <div class="menu__brand">
-        <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-            <circle cx="24" cy="24" r="23" fill="var(--color-primary-soft)"/>
-            <path d="M12 25h24c-.9 7-5.5 11-12 11s-11.1-4-12-11Z" fill="var(--color-primary)"/>
-            <path d="M17 20c0-3 3-3 3-6M24 20c0-3 3-3 3-6M31 20c0-3 3-3 3-6" fill="none" stroke="var(--color-primary-hover)" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M18 39h12" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-        <span class="menu__name">Polisabroso</span>
+@using Microsoft.AspNetCore.Components.Web
+<nav class="menu" aria-label="Principal" @onkeydown="HandleKeyDownAsync">
+    <div class="menu__bar">
+        <button class="menu__toggle" type="button" aria-label="Menú" aria-controls="menu-links"
+                aria-expanded="@(_isOpen ? "true" : "false")" @onclick="Toggle" @ref="_toggle">
+            <svg class="menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="@(_isOpen ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16")"/>
+            </svg>
+        </button>
+        <div class="menu__brand">
+            <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <circle cx="24" cy="24" r="23" fill="var(--color-primary-soft)"/>
+                <path d="M12 25h24c-.9 7-5.5 11-12 11s-11.1-4-12-11Z" fill="var(--color-primary)"/>
+                <path d="M17 20c0-3 3-3 3-6M24 20c0-3 3-3 3-6M31 20c0-3 3-3 3-6" fill="none" stroke="var(--color-primary-hover)" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M18 39h12" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span class="menu__name">Polisabroso</span>
+        </div>
     </div>
 
-    <NavLink class="menu__item menu__link" href="" Match="NavLinkMatch.All">
-        <svg class="menu__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>
-        </svg>
-        <span>Inicio</span>
-    </NavLink>
+    <div class="menu__links @(_isOpen ? "menu__links--open" : null)" id="menu-links">
+        <NavLink class="menu__item menu__link" href="" Match="NavLinkMatch.All">
+            <svg class="menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>
+            </svg>
+            <span>Inicio</span>
+        </NavLink>
 
-    <div class="menu__upcoming">
-        <p class="menu__label" id="menu-upcoming">Próximamente</p>
-        <ul aria-labelledby="menu-upcoming">
-            @foreach (var module in UpcomingModules)
-            {
-                <li class="menu__item">
-                    <svg class="menu__icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="@module.IconPath"/>
-                    </svg>
-                    <span>@module.Name</span>
-                </li>
-            }
-        </ul>
+        <p class="menu__label">Menú</p>
+        <NavLink class="menu__item menu__link" href="menu/dishes">
+            <svg class="menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 11h18a9 9 0 0 1-18 0zM8 7V4M12 7V3M16 7V4"/>
+            </svg>
+            <span>Platos</span>
+        </NavLink>
+        <NavLink class="menu__item menu__link" href="menu/services">
+            <svg class="menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h10"/>
+            </svg>
+            <span>Servicios</span>
+        </NavLink>
+
+        <div class="menu__upcoming">
+            <p class="menu__label" id="menu-upcoming">Próximamente</p>
+            <ul aria-labelledby="menu-upcoming">
+                @foreach (var module in UpcomingModules)
+                {
+                    <li class="menu__item">
+                        <svg class="menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="@module.IconPath"/>
+                        </svg>
+                        <span>@module.Name</span>
+                    </li>
+                }
+            </ul>
+        </div>
     </div>
 </nav>

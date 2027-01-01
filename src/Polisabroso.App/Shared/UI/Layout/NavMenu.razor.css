@@ -1,7 +1,31 @@
-.menu {
+.menu__links {
     display: flex;
     flex-direction: column;
     gap: 2px;
+}
+
+.menu__bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 16px;
+}
+
+.menu__toggle {
+    display: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.menu__toggle:hover {
+    background: var(--color-background);
 }
 
 .menu__brand {
@@ -9,7 +33,6 @@
     align-items: center;
     gap: 10px;
     height: 40px;
-    margin-bottom: 16px;
     padding: 0 8px;
 }
 
@@ -49,6 +72,7 @@
     color: var(--color-primary);
 }
 
+.menu__toggle:focus-visible,
 .menu ::deep .menu__link:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
@@ -87,8 +111,27 @@
     list-style: none;
 }
 
-@media (max-width: 640px) {
-    .menu__upcoming {
+/* Same width as the one in MainLayout.razor.css, where the sidebar becomes a top bar. */
+@media (max-width: 820px) {
+    .menu__bar {
+        height: 56px;
+        margin: 0;
+    }
+
+    .menu__toggle {
+        display: grid;
+    }
+
+    .menu__links:not(.menu__links--open) {
         display: none;
+    }
+
+    .menu__links {
+        padding-bottom: 16px;
+    }
+
+    .menu__item,
+    .menu ::deep .menu__link {
+        height: 44px;
     }
 }

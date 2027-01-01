@@ -1,0 +1,138 @@
+.component {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.component__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.component__name {
+    flex: 1 1 160px;
+}
+
+.component__number {
+    width: 72px;
+}
+
+.component__row label {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.component__name .input {
+    font-weight: 500;
+}
+
+.component__actions {
+    display: flex;
+}
+
+.component__errors {
+    display: flex;
+    flex-direction: column;
+}
+
+.component__errors:not(:has(span)) {
+    display: none;
+}
+
+.component__dishes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding-left: 12px;
+    border-radius: 8px;
+    background: #F4F4F6;
+}
+
+.chip--inactive {
+    color: var(--color-text-muted);
+}
+
+.chip__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.chip__remove:hover {
+    color: var(--color-primary);
+}
+
+.chip__remove:focus-visible {
+    outline: 2px solid var(--color-primary);
+}
+
+.chip__remove .icon {
+    width: 14px;
+    height: 14px;
+}
+
+.component__add {
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 12px 0 8px;
+    color: var(--color-primary);
+}
+
+.component__add .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.picker {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0 16px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.picker[hidden] {
+    display: none;
+}
+
+.picker__option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+}
+
+.picker__empty {
+    margin: 0;
+    padding: 8px 0;
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+    .component__name {
+        flex-basis: 100%;
+    }
+}

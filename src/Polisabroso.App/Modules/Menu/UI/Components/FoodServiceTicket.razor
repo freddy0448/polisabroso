@@ -1,0 +1,27 @@
+@using Polisabroso.Shared.UI
+
+<aside class="ticket" aria-labelledby="ticket-title">
+    <div class="ticket__heading">
+        <span class="ticket__caption">Así se pide en caja</span>
+        <h2 id="ticket-title">@(string.IsNullOrWhiteSpace(Service.Name) ? "Sin nombre" : Service.Name)</h2>
+    </div>
+    @foreach (var component in Service.Components)
+    {
+        <div class="ticket__part" @key="component.Key">
+            <div class="ticket__line">
+                <h3>@(string.IsNullOrWhiteSpace(component.Name) ? "Sin nombre" : component.Name)</h3>
+                <span class="ticket__caption">@component.SelectionSummary</span>
+            </div>
+            <ul>
+                @foreach (var dish in component.Dishes.Where(dish => dish.IsActive))
+                {
+                    <li>@dish.Name</li>
+                }
+            </ul>
+        </div>
+    }
+    <div class="ticket__part ticket__line">
+        <span class="ticket__total-label">Precio, sin ITBIS</span>
+        <span class="ticket__total">@(Money.TryParse(Service.Price, out var price) ? Money.Format(price) : "RD$")</span>
+    </div>
+</aside>

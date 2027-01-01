@@ -5,6 +5,7 @@ using Polisabroso.Host.Blazor;
 using Polisabroso.Modules.Auth.Api;
 using Polisabroso.Modules.Auth.Domain;
 using Polisabroso.Modules.Auth.Internal;
+using Polisabroso.Modules.Menu.Internal;
 using Polisabroso.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,8 +15,10 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 var connString = builder.Configuration.GetConnectionString("DefaultConnection");
-builder.Services.AddSqlServer<AppDbContext>(connString, null, contextActions =>
+// The factory also registers the scoped AppDbContext that the Identity stores use.
+builder.Services.AddDbContextFactory<AppDbContext>(contextActions =>
 {
+    contextActions.UseSqlServer(connString);
     contextActions.EnableDetailedErrors(builder.Environment.IsDevelopment());
     contextActions.EnableSensitiveDataLogging(builder.Environment.IsDevelopment());
 });
@@ -58,6 +61,8 @@ builder.Services.AddIdentityCore<AppUser>(options =>
 builder.Services.AddScoped<AuthValidationService>();
 builder.Services.AddScoped<IUserAuth>(services => services.GetRequiredService<AuthValidationService>());
 builder.Services.AddScoped<IAuthValidation>(services => services.GetRequiredService<AuthValidationService>());
+
+builder.Services.AddMenuModule();
 
 var app = builder.Build();
 

@@ -11,6 +11,7 @@
 
     <ItemGroup>
         <InternalsVisibleTo Include="Polisabroso.Auth.Tests" />
+        <InternalsVisibleTo Include="Polisabroso.Menu.Tests" />
     </ItemGroup>
 
     <ItemGroup>

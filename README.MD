@@ -3,6 +3,9 @@
 The [login workflow](docs/auth-login.md) documents the username form, POST endpoint, authentication cookie, and
 remember-me behavior.
 
+The [business rules](docs/business-rules.md) cover dishes, food services, the daily menu and sales, using the terms in
+the [glossary](GLOSSARY.md).
+
 ## Architecture
 
 This project is based on the **Modular Monolithic Architecture**. Monolithic means that the whole application is
