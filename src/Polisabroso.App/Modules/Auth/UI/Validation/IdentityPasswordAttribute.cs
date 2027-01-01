@@ -17,7 +17,8 @@ public sealed class IdentityPasswordAttribute : ValidationAttribute
         var errors = GetMissingRequirements(password, options);
         return errors.Count == 0
             ? ValidationResult.Success
-            : new ValidationResult($"La contraseña debe contener {string.Join(", ", errors)}.");
+            : new ValidationResult($"La contraseña debe contener {string.Join(", ", errors)}.",
+                [validationContext.MemberName!]);
     }
 
     internal static List<string> GetMissingRequirements(string password, PasswordOptions options)

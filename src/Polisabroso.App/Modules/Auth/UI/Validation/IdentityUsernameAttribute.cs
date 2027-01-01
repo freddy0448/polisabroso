@@ -16,7 +16,8 @@ public sealed class IdentityUsernameAttribute : ValidationAttribute
         var options = validationContext.GetRequiredService<IOptions<IdentityOptions>>().Value.User;
         var allowed = options.AllowedUserNameCharacters;
         return !string.IsNullOrEmpty(allowed) && username.Any(character => !allowed.Contains(character))
-            ? new ValidationResult($"El nombre de usuario solo puede contener estos caracteres: {allowed}.")
+            ? new ValidationResult($"El nombre de usuario solo puede contener estos caracteres: {allowed}.",
+                [validationContext.MemberName!])
             : ValidationResult.Success;
     }
 }

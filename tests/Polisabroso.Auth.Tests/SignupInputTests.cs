@@ -59,6 +59,23 @@ public class SignupInputTests
             options.User.AllowedUserNameCharacters = "abc"));
     }
 
+    [Theory]
+    [InlineData(nameof(SignupInput.Username), "chef name")]
+    [InlineData(nameof(SignupInput.Password), "abc")]
+    public void FullValidation_InvalidValue_AssignsErrorToItsField(string memberName, string value)
+    {
+        var input = new SignupInput();
+        typeof(SignupInput).GetProperty(memberName)!.SetValue(input, value);
+        using var provider = new ServiceCollection()
+            .Configure<IdentityOptions>(options => options.Password.RequiredLength = 8)
+            .BuildServiceProvider();
+        var results = new List<ValidationResult>();
+
+        Validator.TryValidateObject(input, new ValidationContext(input, provider, null), results, true);
+
+        Assert.Single(results, result => result.MemberNames.Contains(memberName));
+    }
+
     private static bool ValidateProperty(string memberName, string value, Action<IdentityOptions>? configure = null)
     {
         var services = new ServiceCollection();
