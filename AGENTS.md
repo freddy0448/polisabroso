@@ -36,6 +36,16 @@ Every Blazor component must be split into colocated files with the same base nam
 
 Keep component logic, styles, and scripts in their respective files rather than inline `@code`, `<style>`, or `<script>` blocks in the `.razor` file. Apply this structure when creating or modifying any Blazor component, including pages and layouts.
 
+## UI Design Workflow
+
+Use this for a new page or any visible change to layout or styling. Bug fixes, text edits, logic-only changes and small additions that reuse existing styles (such as one button or menu) skip it.
+
+1. **Design.** Invoke `/unslop` and draw the screens on a Design artifact canvas (`/design`). Present `/unslop`'s written direction together with the first mockup instead of pausing for it separately. Revise until the user accepts the look.
+2. **Improve.** Run `/unslop-anything treat` on the accepted mockup, without pausing for its direction. Keep the accepted version on the canvas and put the improved one beside it. Tell the user each change and why. Anything touching brand colors, typeface or navigation is asked before it is applied. Wait for the user to accept all, some or none.
+3. **Build.** Implement the accepted design in Blazor, then show screenshots to compare against the mockup.
+
+Blazor code for the screen is written only in step 3. If `/unslop`, `/unslop-anything` or the Design canvas is unavailable, stop and tell the user.
+
 ## Testing Guidelines
 
 No automated test project or coverage threshold is configured yet. New business rules should include a test project under `tests/`, named after the module (for example, `Polisabroso.Auth.Tests`). Use descriptive names such as `Login_InvalidCredentials_ShowsError`. Run future suites with `dotnet test Polisabroso.sln -c Release`.
