@@ -2,6 +2,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
     min-height: 40px;
     padding: 0 8px;
     border: 0;
@@ -17,7 +18,14 @@
     background: var(--color-background);
 }
 
+.user-menu__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .user-menu__avatar {
+    flex: none;
     display: grid;
     place-items: center;
     width: 32px;
@@ -84,10 +92,18 @@
     outline-offset: 2px;
 }
 
+/* No room for the name beside the logo. Screen readers still get it. */
+@media (max-width: 380px) {
+    .user-menu__name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+    }
+}
+
 @media (max-width: 640px) {
     .user-menu__panel {
         right: 16px;
-        /* On phones the sidebar stacks above the header. */
-        top: 178px;
     }
 }

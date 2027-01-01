@@ -1,6 +1,13 @@
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Routing;
+using Microsoft.AspNetCore.Components.Web;
+
 namespace Polisabroso.Shared.UI.Layout;
 
-public partial class NavMenu
+/// <summary>
+/// The main navigation. On narrow screens its links stay behind a button until they are asked for.
+/// </summary>
+public partial class NavMenu : ComponentBase, IDisposable
 {
     private static readonly (string Name, string IconPath)[] UpcomingModules =
     [
@@ -10,4 +17,30 @@ public partial class NavMenu
         ("Cuentas", "M3 6h18v12H3zM3 10h18M7 15h4"),
         ("Reportes", "M4 20V4M4 20h16M9 16v-5M14 16V8M19 16v-9")
     ];
+
+    private bool _isOpen;
+    private ElementReference _toggle;
+
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+
+    protected override void OnInitialized() => Navigation.LocationChanged += HandleLocationChanged;
+
+    public void Dispose() => Navigation.LocationChanged -= HandleLocationChanged;
+
+    private void Toggle() => _isOpen = !_isOpen;
+
+    private async Task HandleKeyDownAsync(KeyboardEventArgs args)
+    {
+        if (_isOpen && args.Key == "Escape")
+        {
+            _isOpen = false;
+            await _toggle.FocusAsync();
+        }
+    }
+
+    private void HandleLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        _isOpen = false;
+        _ = InvokeAsync(StateHasChanged);
+    }
 }

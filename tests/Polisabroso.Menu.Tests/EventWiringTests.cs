@@ -7,6 +7,7 @@ using Polisabroso.Modules.Menu.Api;
 using Polisabroso.Modules.Menu.UI;
 using Polisabroso.Modules.Menu.UI.Components;
 using Polisabroso.Shared.UI.Components;
+using Polisabroso.Shared.UI.Layout;
 
 namespace Polisabroso.Menu.Tests;
 
@@ -22,6 +23,7 @@ public class EventWiringTests
         await AssertWiredAsync<DishForm>([]);
         await AssertWiredAsync<CatalogToolbar>([]);
         await AssertWiredAsync<PriceField>([]);
+        await AssertWiredAsync<NavMenu>([]);
         await AssertWiredAsync<Notice>(new Dictionary<string, object?>
         {
             [nameof(Notice.Message)] = "Tostones quedó inactivo",
@@ -43,7 +45,8 @@ public class EventWiringTests
         where TComponent : IComponent
     {
         await using var services = new ServiceCollection().AddLogging()
-            .AddSingleton(Mock.Of<IDishCatalog>()).BuildServiceProvider();
+            .AddSingleton(Mock.Of<IDishCatalog>())
+            .AddSingleton<NavigationManager, FixedNavigationManager>().BuildServiceProvider();
         await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
 
         var html = await renderer.Dispatcher.InvokeAsync(async () =>
@@ -52,5 +55,10 @@ public class EventWiringTests
         Assert.NotEmpty(html);
         Assert.DoesNotContain("@on", html);
         Assert.DoesNotContain("@bind", html);
+    }
+
+    private sealed class FixedNavigationManager : NavigationManager
+    {
+        public FixedNavigationManager() => Initialize("http://localhost/", "http://localhost/");
     }
 }
