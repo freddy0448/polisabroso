@@ -23,6 +23,7 @@ public class EventWiringTests
         await AssertWiredAsync<DishForm>([]);
         await AssertWiredAsync<CatalogToolbar>([]);
         await AssertWiredAsync<PriceField>([]);
+        await AssertWiredAsync<PasswordField>([]);
         await AssertWiredAsync<NavMenu>([]);
         await AssertWiredAsync<Notice>(new Dictionary<string, object?>
         {

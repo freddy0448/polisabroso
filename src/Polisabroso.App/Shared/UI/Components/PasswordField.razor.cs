@@ -8,6 +8,10 @@ public partial class PasswordField : ComponentBase
 {
     private bool _visible;
 
+    // Inside an EditForm this field redraws before the form passes the new Value down. Drawing the old one
+    // would erase characters typed in the meantime.
+    private string _value = string.Empty;
+
     [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter, EditorRequired] public string Id { get; set; } = string.Empty;
     [Parameter, EditorRequired] public string Name { get; set; } = string.Empty;
@@ -33,11 +37,14 @@ public partial class PasswordField : ComponentBase
     }
     private string ToggleLabel => $"{(_visible ? "Ocultar" : "Mostrar")} {Label.ToLowerInvariant()}";
 
+    protected override void OnParametersSet() => _value = Value;
+
     private void ToggleVisibility() => _visible = !_visible;
 
-    private async Task HandleInput(ChangeEventArgs args)
+    private async Task SetValueAsync(string? value)
     {
-        await ValueChanged.InvokeAsync(args.Value?.ToString() ?? string.Empty);
+        _value = value ?? string.Empty;
+        await ValueChanged.InvokeAsync(_value);
         if (EditContext is not null && ValueExpression is not null)
         {
             EditContext.NotifyFieldChanged(FieldIdentifier.Create(ValueExpression));
