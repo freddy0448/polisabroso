@@ -263,6 +263,34 @@ namespace Polisabroso.Persistence.Migrations
                     b.ToTable("ComponentDishes", (string)null);
                 });
 
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.DailyMenu", b =>
+                {
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.HasKey("Date");
+
+                    b.ToTable("DailyMenus", (string)null);
+                });
+
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.DailyMenuDish", b =>
+                {
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("DishId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Date", "DishId");
+
+                    b.HasIndex("DishId");
+
+                    b.ToTable("DailyMenuDishes", (string)null);
+                });
+
             modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.Dish", b =>
                 {
                     b.Property<Guid>("Id")
@@ -476,6 +504,23 @@ namespace Polisabroso.Persistence.Migrations
                     b.Navigation("Dish");
                 });
 
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.DailyMenuDish", b =>
+                {
+                    b.HasOne("Polisabroso.Modules.Menu.Domain.DailyMenu", null)
+                        .WithMany("Dishes")
+                        .HasForeignKey("Date")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Polisabroso.Modules.Menu.Domain.Dish", "Dish")
+                        .WithMany()
+                        .HasForeignKey("DishId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Dish");
+                });
+
             modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.FoodServiceComponent", b =>
                 {
                     b.HasOne("Polisabroso.Modules.Menu.Domain.FoodService", null)
@@ -483,6 +528,11 @@ namespace Polisabroso.Persistence.Migrations
                         .HasForeignKey("FoodServiceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.DailyMenu", b =>
+                {
+                    b.Navigation("Dishes");
                 });
 
             modelBuilder.Entity("Polisabroso.Modules.Menu.Domain.FoodService", b =>

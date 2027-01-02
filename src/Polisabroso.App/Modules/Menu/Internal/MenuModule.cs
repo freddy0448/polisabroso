@@ -8,6 +8,8 @@ internal static class MenuModule
     {
         services.AddScoped<IDishCatalog, DishCatalog>();
         services.AddScoped<IFoodServiceCatalog, FoodServiceCatalog>();
+        services.AddScoped<IDailyMenus, DailyMenus>();
+        services.AddScoped<IMenuOffer, MenuOffer>();
         return services;
     }
 }

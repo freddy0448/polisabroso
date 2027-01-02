@@ -3,12 +3,12 @@
 The rules agreed on 2027-01-01 for food services, the daily menu and sales. Terms are defined in the
 [glossary](../GLOSSARY.md). Update this document in the same pull request that changes a rule.
 
-| Area            | Status  |
-|-----------------|---------|
-| Dishes          | Built   |
-| Food services   | Built   |
-| Daily menu      | Pending |
-| Sales           | Pending |
+| Area            | Status                       |
+|-----------------|------------------------------|
+| Dishes          | Built                        |
+| Food services   | Built                        |
+| Daily menu      | Rules built, screens pending |
+| Sales           | Pending                      |
 
 Every rule is enforced in the owning module, not only on the screen.
 
@@ -39,9 +39,11 @@ Every rule is enforced in the owning module, not only on the screen.
 ## Daily menu
 
 - There is one menu per calendar date, in Dominican time. The day ends at midnight.
-- A menu starts empty or as a copy of an earlier one. Copied dishes start as available.
-- Menus can be prepared for future dates, and past menus can be consulted.
-- Dishes can be added, removed, and switched on or off during the day.
+- A menu starts empty or as a copy of an earlier one. Copied dishes start as available, and dishes deactivated since
+  then are not copied. The copy is independent of the original.
+- Menus can be prepared for future dates. Past menus can be consulted but not created or changed.
+- Dishes can be added, removed, and switched on or off during the day. Only active dishes can be added.
+- A dish deactivated in the catalog can't be sold, even if it is still on the menu and switched on.
 - Being eligible for a component does not make a dish available. What can be sold is the intersection of both.
 - A food service can't be sold while a required component lacks enough available dishes to reach its minimum.
   Because a dish can be repeated, one available dish is enough to reach any minimum.
