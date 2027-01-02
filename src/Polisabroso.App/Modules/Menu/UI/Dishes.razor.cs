@@ -117,11 +117,4 @@ public partial class Dishes : ComponentBase
         _isFormOpen = false;
         _restoreFocus = true;
     }
-
-    private static string UnitLabel(SaleUnit? unit) => unit switch
-    {
-        SaleUnit.Pound => "Por libra",
-        SaleUnit.Ration => "Por ración",
-        _ => "Solo en servicios"
-    };
 }

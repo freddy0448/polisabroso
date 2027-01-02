@@ -1,10 +1,7 @@
 @using Polisabroso.Shared.UI
 
-<aside class="ticket" aria-labelledby="ticket-title">
-    <div class="ticket__heading">
-        <span class="ticket__caption">Así se pide en caja</span>
-        <h2 id="ticket-title">@(string.IsNullOrWhiteSpace(Service.Name) ? "Sin nombre" : Service.Name)</h2>
-    </div>
+<TicketCard Caption="Así se pide en caja"
+            Title="@(string.IsNullOrWhiteSpace(Service.Name) ? "Sin nombre" : Service.Name)">
     @foreach (var component in Service.Components)
     {
         <div class="ticket__part" @key="component.Key">
@@ -24,4 +21,4 @@
         <span class="ticket__total-label">Precio, sin ITBIS</span>
         <span class="ticket__total">@(Money.TryParse(Service.Price, out var price) ? Money.Format(price) : "RD$")</span>
     </div>
-</aside>
+</TicketCard>

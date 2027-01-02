@@ -58,13 +58,13 @@
                                         <span class="tag">Inactivo</span>
                                     }
                                 </th>
-                                <td class="dishes__unit @(dish.Unit is null ? "muted" : null)">@UnitLabel(dish.Unit)</td>
+                                <td class="dishes__unit @(dish.Unit is null ? "muted" : null)">@MenuText.LooseSale(dish.Unit)</td>
                                 <td class="data-table__number">
                                     @if (dish.UnitPrice is { } price)
                                     {
                                         @Money.Format(price)
                                     }
-                                    <span class="dishes__unit-note">@UnitLabel(dish.Unit)</span>
+                                    <span class="dishes__unit-note">@MenuText.LooseSale(dish.Unit)</span>
                                 </td>
                                 <td class="data-table__action">
                                     <button class="button button--icon" type="button" aria-label="Editar @dish.Name"

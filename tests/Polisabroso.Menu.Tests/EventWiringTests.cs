@@ -1,8 +1,4 @@
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Moq;
 using Polisabroso.Modules.Menu.Api;
 using Polisabroso.Modules.Menu.UI;
 using Polisabroso.Modules.Menu.UI.Components;
@@ -40,26 +36,31 @@ public class EventWiringTests
             [nameof(FoodServiceComponentFields.ActiveDishes)] =
                 new[] { new EligibleDishView(Guid.NewGuid(), "Moro", true) }
         });
+        await AssertWiredAsync<DailyMenuEditor>([]);
+        await AssertWiredAsync<SearchField>([]);
+        await AssertWiredAsync<DishPicker>(new Dictionary<string, object?>
+        {
+            [nameof(DishPicker.Dishes)] = new[] { new DishView(Guid.NewGuid(), "Moro", null, null, true) }
+        });
+        await AssertWiredAsync<DailyMenuDishes>(new Dictionary<string, object?>
+        {
+            [nameof(DailyMenuDishes.Dishes)] =
+                new[] { new DailyMenuDishView(Guid.NewGuid(), "Moro", SaleUnit.Ration, 60, true, true) }
+        });
+        await AssertWiredAsync<DailyMenuStart>(new Dictionary<string, object?>
+        {
+            [nameof(DailyMenuStart.Date)] = new DateOnly(2027, 1, 3),
+            [nameof(DailyMenuStart.Menus)] = new[] { new DailyMenuSummary(new DateOnly(2027, 1, 2), 3) }
+        });
     }
 
     private static async Task AssertWiredAsync<TComponent>(Dictionary<string, object?> parameters)
         where TComponent : IComponent
     {
-        await using var services = new ServiceCollection().AddLogging()
-            .AddSingleton(Mock.Of<IDishCatalog>())
-            .AddSingleton<NavigationManager, FixedNavigationManager>().BuildServiceProvider();
-        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
-
-        var html = await renderer.Dispatcher.InvokeAsync(async () =>
-            (await renderer.RenderComponentAsync<TComponent>(ParameterView.FromDictionary(parameters))).ToHtmlString());
+        var html = await ComponentRenderer.RenderAsync<TComponent>(parameters);
 
         Assert.NotEmpty(html);
         Assert.DoesNotContain("@on", html);
         Assert.DoesNotContain("@bind", html);
-    }
-
-    private sealed class FixedNavigationManager : NavigationManager
-    {
-        public FixedNavigationManager() => Initialize("http://localhost/", "http://localhost/");
     }
 }

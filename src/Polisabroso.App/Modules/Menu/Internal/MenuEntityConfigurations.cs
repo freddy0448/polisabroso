@@ -64,3 +64,25 @@ internal sealed class ComponentDishConfiguration : IEntityTypeConfiguration<Comp
             .HasForeignKey(eligible => eligible.DishId).OnDelete(DeleteBehavior.Restrict);
     }
 }
+
+internal sealed class DailyMenuConfiguration : IEntityTypeConfiguration<DailyMenu>
+{
+    public void Configure(EntityTypeBuilder<DailyMenu> builder)
+    {
+        builder.ToTable("DailyMenus");
+        builder.HasKey(menu => menu.Date);
+        builder.HasMany(menu => menu.Dishes).WithOne()
+            .HasForeignKey(entry => entry.Date).OnDelete(DeleteBehavior.Cascade);
+    }
+}
+
+internal sealed class DailyMenuDishConfiguration : IEntityTypeConfiguration<DailyMenuDish>
+{
+    public void Configure(EntityTypeBuilder<DailyMenuDish> builder)
+    {
+        builder.ToTable("DailyMenuDishes");
+        builder.HasKey(entry => new { entry.Date, entry.DishId });
+        builder.HasOne(entry => entry.Dish).WithMany()
+            .HasForeignKey(entry => entry.DishId).OnDelete(DeleteBehavior.Restrict);
+    }
+}

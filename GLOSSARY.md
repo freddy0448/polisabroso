@@ -23,7 +23,7 @@ A dish that may be chosen for a component. Eligibility is configuration and says
 _Avoid_: Allowed dish, option
 
 **Available dish**:
-A dish that is on the daily menu of a date and switched on.
+An active dish that is on the daily menu of a date and switched on.
 _Avoid_: Active dish, eligible dish
 
 **Active / inactive**:

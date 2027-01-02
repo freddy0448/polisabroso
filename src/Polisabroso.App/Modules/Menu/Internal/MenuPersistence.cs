@@ -12,11 +12,11 @@ internal static class MenuPersistence
     private const int DuplicateConstraintKey = 2627;
 
     /// <summary>
-    /// Saves and turns expected conflicts into messages. The unique index decides whether a name is taken, so two
-    /// users saving the same name at once cannot both succeed.
+    /// Saves and turns expected conflicts into messages. The database decides whether a name or date is taken, so
+    /// two users saving the same one at once cannot both succeed.
     /// </summary>
-    internal static async Task<Result> SaveMenuChangesAsync(this AppDbContext context, string duplicateNameMessage,
-        CancellationToken cancellationToken)
+    internal static async Task<Result> SaveMenuChangesAsync(this AppDbContext context, string duplicateMessage,
+        CancellationToken cancellationToken, string duplicateField = "Name")
     {
         try
         {
@@ -32,7 +32,7 @@ internal static class MenuPersistence
             Number: DuplicateIndexKey or DuplicateConstraintKey
         })
         {
-            return Result.Fail(MenuRules.FieldError(duplicateNameMessage, "Name"));
+            return Result.Fail(MenuRules.FieldError(duplicateMessage, duplicateField));
         }
     }
 }

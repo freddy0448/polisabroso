@@ -1,0 +1,152 @@
+.days {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.days__bar,
+.days__range,
+.days__jump {
+    display: flex;
+    align-items: center;
+}
+
+.days__bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.days__range {
+    gap: 4px;
+    margin-left: -11px;
+    font-weight: 500;
+}
+
+.days__range .button:not(.button--icon) {
+    margin-left: 8px;
+}
+
+.days__jump {
+    gap: 8px;
+    color: var(--color-text-muted);
+}
+
+.days__jump .input {
+    width: 160px;
+}
+
+.days__strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.day {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 56px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.day:hover {
+    background: var(--color-primary-soft);
+    color: var(--color-text);
+}
+
+.day--selected {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+}
+
+.day__name {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 8px;
+    font-weight: 500;
+}
+
+.day__today {
+    color: var(--color-primary);
+}
+
+.day__dishes {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+/* The muted text is too light on the tinted background. */
+.day:hover .day__dishes,
+.day--selected .day__dishes {
+    color: var(--color-text);
+}
+
+.days__single {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .days__bar,
+    .days__strip {
+        display: none;
+    }
+
+    .days__single {
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: var(--color-surface);
+    }
+
+    .days__single .button {
+        width: 44px;
+        height: 44px;
+        color: var(--color-text);
+    }
+
+    .days__current {
+        position: relative;
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    .days__current:focus-within {
+        outline: 2px solid var(--color-primary);
+    }
+
+    /* The real date field covers the text, so a tap anywhere opens the device's calendar. */
+    .days__picker {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .days__picker::-webkit-calendar-picker-indicator {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+    }
+}

@@ -7,6 +7,7 @@ using Polisabroso.Modules.Auth.Domain;
 using Polisabroso.Modules.Auth.Internal;
 using Polisabroso.Modules.Menu.Internal;
 using Polisabroso.Persistence;
+using Polisabroso.Shared.Time;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -62,6 +63,8 @@ builder.Services.AddScoped<AuthValidationService>();
 builder.Services.AddScoped<IUserAuth>(services => services.GetRequiredService<AuthValidationService>());
 builder.Services.AddScoped<IAuthValidation>(services => services.GetRequiredService<AuthValidationService>());
 
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<BusinessClock>();
 builder.Services.AddMenuModule();
 
 var app = builder.Build();

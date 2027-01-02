@@ -1,0 +1,56 @@
+@using Microsoft.AspNetCore.Components.Web
+
+<nav class="days" aria-label="Días">
+    <div class="days__bar">
+        <div class="days__range">
+            <a class="button button--icon" href="@Link(Date.AddDays(-DaysShown))" aria-label="Días anteriores">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </a>
+            <span>@MenuDates.ShortDayAndMonth(FirstDay) al @MenuDates.ShortDayAndMonth(LastDay)</span>
+            <a class="button button--icon" href="@Link(Date.AddDays(DaysShown))" aria-label="Días siguientes">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+            @if (Today < FirstDay || Today > LastDay)
+            {
+                <a class="button" href="menu/daily">Hoy</a>
+            }
+        </div>
+        <div class="days__jump">
+            <label for="menu-date">Ir a una fecha</label>
+            <input id="menu-date" class="input" type="date" value="@MenuDates.ToRoute(Date)" @onchange="GoToDate"/>
+        </div>
+    </div>
+
+    <div class="days__strip">
+        @for (var day = FirstDay; day <= LastDay; day = day.AddDays(1))
+        {
+            <a class="day @(day == Date ? "day--selected" : null)" href="@Link(day)" @key="day"
+               aria-label="@Describe(day)" aria-current="@(day == Date ? "date" : null)">
+                <span class="day__name">
+                    <span>@MenuDates.ShortWeekday(day) @day.Day</span>
+                    @if (day == Today)
+                    {
+                        <span class="day__today">Hoy</span>
+                    }
+                </span>
+                <span class="day__dishes">@DishesOn(day)</span>
+            </a>
+        }
+    </div>
+
+    @* Phones show one day at a time so the dishes stay near the top. *@
+    <div class="days__single">
+        <a class="button button--icon" href="@Link(Date.AddDays(-1))" aria-label="Día anterior">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </a>
+        <label class="days__current">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>
+            <span>@CurrentDay</span>
+            <input class="days__picker" type="date" aria-label="Elegir otra fecha"
+                   value="@MenuDates.ToRoute(Date)" @onchange="GoToDate"/>
+        </label>
+        <a class="button button--icon" href="@Link(Date.AddDays(1))" aria-label="Día siguiente">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+    </div>
+</nav>

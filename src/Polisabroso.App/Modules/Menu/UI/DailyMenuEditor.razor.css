@@ -1,0 +1,138 @@
+.daily {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.daily__list,
+.daily__past {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.daily__list {
+    flex: 2 1 440px;
+}
+
+.daily__past {
+    max-width: 640px;
+}
+
+.daily__side {
+    flex: 1 1 300px;
+    min-width: 0;
+    scroll-margin-top: 16px;
+}
+
+.daily__past p,
+.daily__toolbar p {
+    margin: 0;
+}
+
+.daily__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* It only receives focus from code, to keep the keyboard's place after a row leaves. */
+.daily__summary:focus {
+    outline: none;
+}
+
+/* A dish can be removed from far down a long list, so the way to undo it follows the scroll. */
+.daily__list ::deep .notice-region:has(.notice) {
+    position: sticky;
+    top: 8px;
+    z-index: 1;
+}
+
+.empty h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.empty p {
+    margin: 4px 0 0;
+}
+
+.daily__warning-region {
+    display: none;
+}
+
+.daily__warning {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: var(--color-warning-soft);
+}
+
+.daily__warning .icon {
+    color: var(--color-warning);
+}
+
+.daily__warning span {
+    flex: 1;
+    min-width: 0;
+}
+
+.daily__warning a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* From here the ticket fits beside the list and stays in view while a long menu scrolls. */
+@media (min-width: 1100px) {
+    .daily__side {
+        position: sticky;
+        top: 24px;
+    }
+}
+
+@media (max-width: 1099px) {
+    .daily__warning-region:has(.daily__warning) {
+        display: block;
+    }
+}
+
+@media (max-width: 640px) {
+    .page {
+        gap: 16px;
+    }
+
+    .daily__header {
+        align-items: center;
+    }
+
+    .daily__header h1 {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    .daily__header .button {
+        min-height: 44px;
+    }
+
+    /* The day row below already says it. */
+    .daily__header p,
+    .daily__wide {
+        display: none;
+    }
+}

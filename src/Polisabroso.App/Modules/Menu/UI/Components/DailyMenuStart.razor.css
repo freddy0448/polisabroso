@@ -1,0 +1,127 @@
+.start {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.start__form {
+    display: flex;
+    flex: 2 1 440px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+}
+
+.start__preview {
+    flex: 1 1 300px;
+    min-width: 0;
+}
+
+.start__form h2 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+}
+
+.start__form p {
+    margin: 4px 0 0;
+}
+
+fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 500;
+}
+
+.choice {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.choice--selected {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+}
+
+.choice__label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.choice__label input {
+    margin-top: 2px;
+}
+
+.choice__name,
+.choice__hint {
+    display: block;
+}
+
+.choice__name {
+    font-weight: 500;
+}
+
+.choice__hint {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+/* The muted text is too light on the tinted background. */
+.choice--selected .choice__hint {
+    color: var(--color-text);
+}
+
+.start__source {
+    padding-left: 25px;
+}
+
+ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 12px 0 0;
+    border-top: 2px dashed var(--color-border);
+    list-style: none;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+@media (max-width: 480px) {
+    .start__form {
+        padding: 16px;
+    }
+
+    .start__form .button--primary {
+        width: 100%;
+    }
+}

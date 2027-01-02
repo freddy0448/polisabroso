@@ -1,0 +1,122 @@
+.menu-dishes__price-note {
+    display: none;
+}
+
+.switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.switch:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.switch__state {
+    min-width: 72px;
+}
+
+.switch__track {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: 40px;
+    height: 24px;
+    border: 1px solid var(--color-text-muted);
+    border-radius: 12px;
+    background: var(--color-surface);
+}
+
+.switch__track::after {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    background: var(--color-text-muted);
+    content: "";
+    transition: transform 160ms ease;
+}
+
+.switch[aria-checked="true"] .switch__track {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+}
+
+.switch[aria-checked="true"] .switch__track::after {
+    background: var(--color-surface);
+    transform: translateX(16px);
+}
+
+/* Without forced colors support the thumb and track would both disappear. */
+@media (forced-colors: active) {
+    .switch__track::after {
+        background: ButtonText;
+    }
+
+    .switch[aria-checked="true"] .switch__track::after {
+        background: Highlight;
+    }
+}
+
+/* On phones the price moves under the name, so the switch and its button never leave the screen. */
+@media (max-width: 640px) {
+    .menu-dishes thead,
+    .menu-dishes__price {
+        display: none;
+    }
+
+    .menu-dishes tbody tr:first-child {
+        border-top: 0;
+    }
+
+    .menu-dishes tbody th {
+        padding-left: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .menu-dishes__price-note {
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+    }
+
+    .menu-dishes .menu-dishes__state {
+        width: 1%;
+        padding-inline: 0;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .menu-dishes .data-table__action {
+        padding-inline: 8px 4px;
+    }
+
+    .switch {
+        flex-direction: row-reverse;
+        gap: 8px;
+        min-height: 44px;
+    }
+
+    .switch__state {
+        min-width: 0;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .switch__track::after {
+        transition: none;
+    }
+}
