@@ -11,7 +11,7 @@ Score: 17/24 Outpatient -> 21/24 Discharged (proposed, estimates from static moc
 - Specificity 3 -> 4
 Performance: Not profiled.
 
-Case: light. Palette, typeface, layout and navigation kept. Proposed; waiting for the owner's answer.
+Case: light. Palette, typeface, layout and navigation kept. All changes accepted by the owner and built.
 
 Noticeable
 - MenuTelefono: the first dish started about 437 px down -> about 331, with one row to change day instead of the week strip
@@ -36,3 +36,9 @@ Rewritten
 - "Platos sueltos / 7" -> "N platos se pueden vender sueltos"
 - "Agregar platos" -> "Agregar" on phones only; the accessible name stays "Agregar platos"
 - New: "El menú está vacío", "Elige los platos que se van a vender este día", "No se puede vender X", "Ver"
+
+After building (checked in the running app)
+- First switch at 346 px on a 390 px phone; no sideways scroll or contrast failures from 320 to 1920 px
+- The notice with "Deshacer" follows the scroll, so it is in view after removing a dish at the end of a long list
+- The switch is a button, not a checkbox: quick taps on a slow connection left a checkbox different from what was saved
+- SearchField holds the typed text itself, for the same reason as PasswordField

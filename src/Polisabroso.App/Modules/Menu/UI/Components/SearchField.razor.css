@@ -1,0 +1,17 @@
+.search {
+    position: relative;
+    flex: 1 1 200px;
+    max-width: 320px;
+}
+
+.search__icon {
+    position: absolute;
+    top: 11px;
+    left: 12px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+.search__input {
+    padding-left: 40px;
+}

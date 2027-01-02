@@ -1,0 +1,65 @@
+@using Microsoft.AspNetCore.Components.Web
+
+<div class="start">
+    <section class="start__form" aria-labelledby="start-title">
+        <div>
+            <h2 id="start-title">Este día no tiene menú</h2>
+            <p class="muted">Sin un menú no se puede vender nada ese día</p>
+        </div>
+
+        @if (Sources.Count > 0)
+        {
+            <fieldset>
+                <legend>¿Cómo quieres empezar?</legend>
+                <div class="choice @(_isCopy ? "choice--selected" : null)">
+                    <label class="choice__label">
+                        <input type="radio" name="menu-start" checked="@_isCopy" @onchange="() => _isCopy = true"/>
+                        <span>
+                            <span class="choice__name">Copiar un menú anterior</span>
+                            <span class="choice__hint">Todos sus platos empiezan disponibles</span>
+                        </span>
+                    </label>
+                    @if (_isCopy)
+                    {
+                        <div class="field start__source">
+                            <label for="menu-source">Menú a copiar</label>
+                            <select id="menu-source" class="input" @bind="SourceDate" @bind:after="LoadSourceAsync">
+                                @foreach (var source in Sources)
+                                {
+                                    <option value="@MenuDates.ToRoute(source.Date)">@DescribeSource(source)</option>
+                                }
+                            </select>
+                        </div>
+                    }
+                </div>
+                <div class="choice @(_isCopy ? null : "choice--selected")">
+                    <label class="choice__label">
+                        <input type="radio" name="menu-start" checked="@(!_isCopy)" @onchange="() => _isCopy = false"/>
+                        <span>
+                            <span class="choice__name">Empezar vacío</span>
+                            <span class="choice__hint">Agregas los platos después</span>
+                        </span>
+                    </label>
+                </div>
+            </fieldset>
+        }
+
+        <button class="button button--primary" type="button" disabled="@_isCreating" @onclick="CreateAsync">
+            Crear menú del @MenuDates.WeekdayAndDay(Date)
+        </button>
+    </section>
+
+    @if (_isCopy && _copiedDishes is not null)
+    {
+        <div class="start__preview">
+            <TicketCard Caption="@PreviewCaption" Title="@MenuDates.Capitalize(MenuDates.DayAndMonth(Date))">
+                <ul>
+                    @foreach (var dish in _copiedDishes.Where(dish => dish.IsActive))
+                    {
+                        <li @key="dish.Id">@dish.Name</li>
+                    }
+                </ul>
+            </TicketCard>
+        </div>
+    }
+</div>

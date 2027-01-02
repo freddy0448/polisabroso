@@ -1,0 +1,74 @@
+@using Microsoft.AspNetCore.Components.Web
+@using Polisabroso.Modules.Menu.Api
+@using Polisabroso.Shared.UI
+
+<div class="table-box">
+    <table class="data-table @(IsReadOnly ? null : "menu-dishes")">
+        <thead>
+        <tr>
+            <th scope="col">Plato</th>
+            @if (IsReadOnly)
+            {
+                <th scope="col">Al final del día</th>
+            }
+            else
+            {
+                <th scope="col" class="menu-dishes__price">Venta suelta</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="data-table__action"><span class="visually-hidden">Quitar</span></th>
+            }
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var dish in Dishes)
+        {
+            <tr @key="dish.Id">
+                @if (IsReadOnly)
+                {
+                    <th scope="row">@dish.Name</th>
+                    <td class="@(dish.IsAvailable ? null : "muted")">@StateOf(dish.IsAvailable)</td>
+                }
+                else
+                {
+                    <th scope="row">
+                        @dish.Name
+                        <span class="menu-dishes__price-note">
+                            @(dish.UnitPrice is { } notedPrice ? Money.Format(notedPrice) : null)
+                            <span class="muted">@UnitOf(dish)</span>
+                        </span>
+                    </th>
+                    <td class="menu-dishes__price">
+                        @(dish.UnitPrice is { } price ? Money.Format(price) : null)
+                        <span class="muted">@UnitOf(dish)</span>
+                    </td>
+                    <td class="menu-dishes__state">
+                        @if (dish.IsActive)
+                        {
+                            @* A button instead of a checkbox: a checkbox also keeps its own state in the browser, and quick
+                               taps on a slow connection can leave it different from what was saved. *@
+                            <button class="switch" type="button" role="switch" aria-label="@dish.Name disponible"
+                                    aria-checked="@(dish.IsAvailable ? "true" : "false")"
+                                    @onclick="() => OnToggle.InvokeAsync(dish.Id)">
+                                <span class="switch__track" aria-hidden="true"></span>
+                                <span class="switch__state @(dish.IsAvailable ? null : "muted")">
+                                    @StateOf(dish.IsAvailable)
+                                </span>
+                            </button>
+                        }
+                        else
+                        {
+                            <span class="muted">Inactivo en Platos</span>
+                        }
+                    </td>
+                    <td class="data-table__action">
+                        <button class="button button--icon" type="button" aria-label="Quitar @dish.Name"
+                                @onclick="() => OnRemove.InvokeAsync(dish)">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                        </button>
+                    </td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

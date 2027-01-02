@@ -1,0 +1,131 @@
+@page "/menu/daily"
+@page "/menu/daily/{DateText}"
+@using Microsoft.AspNetCore.Components.Web
+@using Polisabroso.Modules.Menu.UI.Components
+
+<PageTitle>Menú del día · Polisabroso</PageTitle>
+
+<div class="page">
+    <div class="page__header daily__header">
+        <div>
+            <h1>Menú del día</h1>
+            @if (_date is { } shownDate)
+            {
+                <p>@DescribeDate(shownDate)</p>
+            }
+        </div>
+        @if (CanEdit)
+        {
+            <button class="button button--primary" type="button" aria-label="Agregar platos" @ref="_addButton"
+                    @onclick="OpenPickerAsync">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Agregar<span class="daily__wide"> platos</span></span>
+            </button>
+        }
+    </div>
+
+    @if (_date is not { } date)
+    {
+        <p class="empty">Esa fecha no es válida. <a href="menu/daily">Ver el menú de hoy</a></p>
+    }
+    else
+    {
+        <DayPicker Date="date" Today="Today" Menus="_menus"/>
+
+        @if (_error is not null)
+        {
+            <p class="alert" role="alert">@_error</p>
+        }
+
+        @if (_loadFailed)
+        {
+            <p class="alert" role="alert">No se pudo cargar el menú. Recarga la página.</p>
+        }
+        else if (_isLoading)
+        {
+            <p class="empty">Cargando menú…</p>
+        }
+        else if (_menu is null && date < Today)
+        {
+            <p class="empty">Ese día no hubo menú</p>
+        }
+        else if (_menu is null)
+        {
+            <DailyMenuStart @key="date" Date="date" Today="Today" Menus="_menus" OnCreate="CreateAsync"/>
+        }
+        else if (date < Today)
+        {
+            <div class="daily__past">
+                <p>Este día ya pasó. El menú se puede consultar, pero no cambiar.</p>
+                @if (_menu.Dishes.Count == 0)
+                {
+                    <p class="empty">El menú quedó vacío</p>
+                }
+                else
+                {
+                    <div class="daily__toolbar">
+                        <SearchField Id="menu-search" Label="Buscar plato" @bind-Value="_search"/>
+                        <p class="muted">@Summary</p>
+                    </div>
+                    <DailyMenuDishes Dishes="VisibleDishes" IsReadOnly="true"/>
+                }
+            </div>
+        }
+        else
+        {
+            @* Where the ticket sits below the list, this says at once what switching a dish off caused. *@
+            <div class="daily__warning-region" role="status">
+                @if (BlockedServices.Count > 0)
+                {
+                    <p class="daily__warning">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 4 2.5 20h19zM12 10v4M12 17v.01"/>
+                        </svg>
+                        <span>@BlockedText</span>
+                        <a href="@OfferLink" aria-label="Ver qué se puede vender">Ver</a>
+                    </p>
+                }
+            </div>
+
+            <div class="daily">
+                <div class="daily__list">
+                    @if (_menu.Dishes.Count > 0)
+                    {
+                        <div class="daily__toolbar">
+                            <SearchField Id="menu-search" Label="Buscar plato" @bind-Value="_search"/>
+                            <p class="muted daily__summary" tabindex="-1" @ref="_summary">@Summary</p>
+                        </div>
+                    }
+                    <Notice Message="@_notice" OnUndo="UndoCallback"/>
+                    @if (_menu.Dishes.Count == 0)
+                    {
+                        <div class="empty">
+                            <h2>El menú está vacío</h2>
+                            <p>Elige los platos que se van a vender este día</p>
+                        </div>
+                    }
+                    else if (!VisibleDishes.Any())
+                    {
+                        <p class="empty">Ningún plato coincide</p>
+                    }
+                    else
+                    {
+                        <DailyMenuDishes Dishes="VisibleDishes" OnToggle="ToggleAsync"
+                                         OnRemove="RemoveAsync"/>
+                    }
+                </div>
+
+                <div class="daily__side" id="offer">
+                    @if (_catalog is not null)
+                    {
+                        <DishPicker Dishes="AddableDishes" OnAdd="AddAsync" OnClose="ClosePicker"/>
+                    }
+                    else if (_offer is not null)
+                    {
+                        <MenuOfferTicket Offer="_offer"/>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>

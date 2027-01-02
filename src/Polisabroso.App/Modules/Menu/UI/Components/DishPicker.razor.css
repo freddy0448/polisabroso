@@ -1,0 +1,80 @@
+.picker {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+}
+
+.picker ::deep .search {
+    flex: none;
+    max-width: none;
+}
+
+.picker__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 24px;
+}
+
+.picker__heading h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.picker__heading .button--icon {
+    margin-right: -12px;
+}
+
+p {
+    margin: 0;
+}
+
+/* Cuts the last visible row in half, which shows that the list goes on. */
+fieldset {
+    min-width: 0;
+    max-height: 374px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+}
+
+.picker__dish {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding-left: 4px;
+    cursor: pointer;
+}
+
+.picker__dish + .picker__dish {
+    border-top: 1px solid var(--color-border);
+}
+
+.picker__name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.picker__unit {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.picker__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.picker__actions .button--primary {
+    flex: 1;
+}

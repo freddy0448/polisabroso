@@ -1,0 +1,45 @@
+@using Microsoft.AspNetCore.Components.Web
+
+<section class="picker" aria-labelledby="picker-title">
+    <div class="picker__heading">
+        <h2 id="picker-title">Agregar platos</h2>
+        <button class="button button--icon" type="button" aria-label="Cerrar" @onclick="OnClose">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+    </div>
+
+    <SearchField Id="picker-search" Label="Buscar plato para agregar" Placeholder="Buscar plato"
+                 @bind-Value="_search" @ref="_searchField"/>
+
+    @if (Dishes.Count == 0)
+    {
+        <p class="muted">Todos los platos activos ya están en este menú. <a href="menu/dishes">Crea otros en Platos</a></p>
+    }
+    else if (!VisibleDishes.Any())
+    {
+        <p class="muted">Ningún plato coincide</p>
+    }
+    else
+    {
+        <fieldset>
+            <legend class="visually-hidden">Platos que no están en el menú</legend>
+            @foreach (var dish in VisibleDishes)
+            {
+                <label class="picker__dish" @key="dish.Id">
+                    <input type="checkbox" checked="@_selectedIds.Contains(dish.Id)"
+                           @onchange="args => Select(dish.Id, args.Value is true)"/>
+                    <span class="picker__name">@dish.Name</span>
+                    <span class="picker__unit">@MenuText.LooseSale(dish.Unit)</span>
+                </label>
+            }
+        </fieldset>
+    }
+
+    <div class="picker__actions">
+        <button class="button button--primary" type="button" disabled="@(Selected.Count == 0 || _isAdding)"
+                @onclick="AddAsync">
+            @(Selected.Count == 0 ? "Agregar platos" : $"Agregar {MenuText.Dishes(Selected.Count)}")
+        </button>
+        <button class="button" type="button" @onclick="OnClose">Cancelar</button>
+    </div>
+</section>

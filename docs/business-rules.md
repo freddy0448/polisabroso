@@ -3,12 +3,12 @@
 The rules agreed on 2027-01-01 for food services, the daily menu and sales. Terms are defined in the
 [glossary](../GLOSSARY.md). Update this document in the same pull request that changes a rule.
 
-| Area            | Status                       |
-|-----------------|------------------------------|
-| Dishes          | Built                        |
-| Food services   | Built                        |
-| Daily menu      | Rules built, screens pending |
-| Sales           | Pending                      |
+| Area            | Status  |
+|-----------------|---------|
+| Dishes          | Built   |
+| Food services   | Built   |
+| Daily menu      | Built   |
+| Sales           | Pending |
 
 Every rule is enforced in the owning module, not only on the screen.
 

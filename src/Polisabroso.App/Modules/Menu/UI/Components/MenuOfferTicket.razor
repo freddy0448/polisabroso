@@ -1,0 +1,38 @@
+@using Polisabroso.Shared.UI
+
+<TicketCard Caption="Según los platos disponibles" Title="Qué se puede vender">
+    <div class="offer">
+        @if (Offer.FoodServices.Count == 0)
+        {
+            <p class="muted">Aún no hay servicios activos</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (var service in Offer.FoodServices)
+                {
+                    <li @key="service.Id">
+                        <div class="offer__line">
+                            <h3>@service.Name</h3>
+                            <span>@Money.Format(service.Price)</span>
+                        </div>
+                        @if (service.CanBeSold)
+                        {
+                            <span class="muted">@MenuText.Describe(service)</span>
+                        }
+                        else
+                        {
+                            <span class="offer__blocked">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 4 2.5 20h19zM12 10v4M12 17v.01"/>
+                                </svg>
+                                @MenuText.Describe(service)
+                            </span>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+    <p class="offer">@LooseDishesText</p>
+</TicketCard>
